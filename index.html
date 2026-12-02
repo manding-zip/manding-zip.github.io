@@ -1150,9 +1150,9 @@ var FACE = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAACMCAIAAAAFl5vsAA
 var INTRO = [
   {tag:'소개', say:'블록 01 · 자기소개를 부쉈습니다.', title:'내가 소비자라면, 이걸 보고 살까?', body:[
     '안녕하세요. 25살 신입 콘텐츠 마케터 박범진입니다.',
-    '노가다 현장에서 일하면서 보던 광고 중에 유독 끌리는 광고가 있었습니다. <strong>왜 이건 자꾸 보게 되지?</strong> 궁금해서 직접 해보고 싶어졌습니다.',
-    '틈틈이 광고를 뜯어보며 공부할수록 재밌었고, 제대로 해보고 싶어졌습니다. <strong>그래서 서울로 올라왔습니다.</strong>',
-    '지금도 광고를 볼 때마다 묻습니다. <strong>내가 소비자라면, 이걸 보고 살까?</strong>']},
+    '저는 광고하는 제품은 가격에 광고비가 포함되어 있다고 생각해서, <strong>절대 사지 않던 사람이었습니다.</strong> 그런데 노가다 현장에서 2년 반 동안 일하면서 보던 광고 중에, 저를 위해 만든 건가 싶을 정도로 끌리는 조거팬츠 광고가 있었습니다. 결국 사서 입어봤는데, 굉장히 만족스러워서 재구매까지 했었습니다. 그때부터 그 광고가 왜 저한테 통했는지 궁금해졌습니다.',
+    '이후로 틈틈이 광고를 뜯어보면서 공부했고, 그러다 보니 재밌어서 제대로 해보고 싶어졌습니다. <strong>그래서 무작정 서울로 올라왔습니다.</strong>',
+    '이제는 광고를 볼 때마다 먼저 던지는 질문이 있습니다. <strong>내가 소비자라면, 이걸 보고 살까?</strong>']},
   {tag:'정의', say:'블록 02 · 마케터의 정의를 부쉈습니다.', title:'듣고 싶은 말을, 바로 이해되게', body:[
     '제가 생각하는 마케터는 하고 싶은 말을 하는 사람이 아니라, <strong>소비자가 듣고 싶은 말을 찾아 회사의 매출로 연결하는 사람</strong>입니다.',
     '콘텐츠도 같습니다. 처음에는 예쁘고 볼거리가 많아야 좋은 콘텐츠라고 생각했습니다. 직접 만들어보니, 가볍게 넘기는 SNS에서 생각해야 이해되는 콘텐츠를 만들고 있었습니다.',
@@ -1440,7 +1440,7 @@ function onBreak(i){
 var reader = $('reader'), rdLast = null, rdIdx = -1;
 function openReader(i){
   var it = INTRO[i]; rdIdx = i; rdLast = document.activeElement;
-  $('rdStep').textContent = (i+1) + '/' + INTRO.length;
+  $('rdStep').textContent = (i+1) + '/' + INTRO.length; $('rdStep').style.visibility = '';
   $('rdTitle').textContent = it.title;
   $('rdBody').innerHTML = it.body.map(function(p){ return '<p>' + p + '</p>'; }).join('');
   Array.prototype.forEach.call($('rdBar').children, function(b, j){ b.classList.toggle('on', j <= i); });
@@ -1454,13 +1454,13 @@ function closeReader(){
 }
 function openReaderAll(){
   rdIdx = INTRO.length - 1; rdLast = document.activeElement;
-  $('rdStep').textContent = INTRO.length + '/' + INTRO.length;
+  $('rdStep').style.visibility = 'hidden';
   $('rdTitle').textContent = INTRO.map(function(it){ return it.tag; }).join(' · ');
   $('rdBody').innerHTML = INTRO.map(function(it, k){ return '<section class="all-b"><span class="label">0' + (k+1) + ' ' + it.tag + '</span><h3>' + it.title + '</h3><div class="body">' + it.body.map(function(p){ return '<p>' + p + '</p>'; }).join('') + '</div></section>'; }).join('');
   Array.prototype.forEach.call($('rdBar').children, function(b){ b.classList.add('on'); });
   $('rdGo').textContent = '광고 해체 기록 보기';
-  reader.querySelector('.rd').scrollTop = 0;
-  reader.classList.add('on'); setTimeout(function(){ $('rdGo').focus(); }, 60);
+  var rdBox = reader.querySelector('.rd'); rdBox.scrollTop = 0;
+  reader.classList.add('on'); setTimeout(function(){ $('rdGo').focus({preventScroll: true}); rdBox.scrollTop = 0; }, 60);
 }
 $('readAll').addEventListener('click', function(e){ e.stopPropagation(); openReaderAll(); });
 $('rdGo').addEventListener('click', closeReader);
